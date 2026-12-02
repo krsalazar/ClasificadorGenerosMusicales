@@ -1,0 +1,20 @@
+audio:
+  sample_rate: 22050       # Frecuencia estándar en Hz para análisis musical
+  segment_duration: 3.0    # Duración en segundos de cada clip
+  hop_overlap: 0.0         # Solapamiento entre clips (0.0 = sin solapamiento, 0.5 = 50%)
+  min_rms_energy: 0.005    # Umbral mínimo de energía para descartar clips en silencio
+
+features:
+  n_mfcc: 20               # Cantidad de coeficientes cepstrales (MFCC) a extraer
+  n_fft: 2048              # Tamaño de la ventana para la Transformada Rápida de Fourier
+  hop_length: 512          # Salto entre frames de análisis
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed/features.parquet"
+  model_dir: "models"
+
+training:
+  model_type: "xgboost"      # Opciones: "xgboost" o "random_forest"
+  n_splits: 5                # Número de folds para StratifiedGroupKFold
+  random_state: 42
