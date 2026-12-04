@@ -30,18 +30,31 @@ def get_classifier(model_type: str, num_classes: int, random_state: int):
             random_state=random_state,
         )
     if model_type == "xgboost":
-        return XGBClassifier(
-            n_estimators=300,
-            learning_rate=0.05,
-            max_depth=6,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            objective="multi:softprob",
-            num_class=num_classes,
-            eval_metric="mlogloss",
-            n_jobs=-1,
-            random_state=random_state,
-        )
+            if num_classes == 2:
+                return XGBClassifier(
+                    n_estimators=300,
+                    learning_rate=0.05,
+                    max_depth=6,
+                    subsample=0.8,
+                    colsample_bytree=0.8,
+                    objective="binary:logistic",
+                    eval_metric="logloss",
+                    n_jobs=-1,
+                    random_state=random_state,
+                )
+            return XGBClassifier(
+                n_estimators=300,
+                learning_rate=0.05,
+                max_depth=6,
+                subsample=0.8,
+                colsample_bytree=0.8,
+                objective="multi:softprob",
+                num_class=num_classes,
+                eval_metric="mlogloss",
+                n_jobs=-1,
+                random_state=random_state,
+            )
+    
     raise ValueError(f"Modelo no soportado: '{model_type}'. Usa 'xgboost' o 'random_forest'.")
 
 
@@ -109,6 +122,8 @@ def train_and_evaluate(config_path: str = "config/config.yaml") -> None:
 
         pipeline.fit(X_train, y_train)
         preds = pipeline.predict(X_val)
+        if preds.ndim > 1:
+            preds = np.argmax(preds, axis=1) 
         oof_preds[val_idx] = preds
 
         acc = accuracy_score(y_val, preds)

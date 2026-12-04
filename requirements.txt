@@ -1,21 +1,22 @@
 # Procesamiento de audio y señales
-librosa==0.10.2.post1
-soundfile==0.12.1
-audioread==3.0.1
+librosa
+soundfile
+audioread
 
 # Manipulación de datos y cálculo numérico
-numpy==1.26.4
-pandas==2.2.2
-scipy==1.13.1
+numpy
+pandas
+scipy
+pyarrow
 
 # Machine Learning
-scikit-learn==1.5.1
-xgboost==2.1.1
-joblib==1.4.2
+scikit-learn
+xgboost
+joblib
 
 # Configuración y utilidades
-PyYAML==6.0.2
-tqdm==4.66.5
+PyYAML
+tqdm
 
-# Interfaz web rápida (opcional para demo)
-streamlit==1.38.0
+# Interfaz web rápida
+streamlit
